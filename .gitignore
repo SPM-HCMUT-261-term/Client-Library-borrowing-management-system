@@ -15,3 +15,7 @@ pnpm-debug.log*
 
 # Vite / build outputs
 dist-ssr
+
+*CLAUDE*
+.claude/
+.temp/

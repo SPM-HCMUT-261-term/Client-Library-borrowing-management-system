@@ -51,7 +51,8 @@ export const AddBookModal: React.FC<AddBookModalProps> = ({
         isbn: isbn.trim(),
         category,
         keywords,
-        publisher: publisher.trim() || null,
+        // Contract 4.4: publisher is an optional string, so omit it when blank rather than sending null.
+        ...(publisher.trim() ? { publisher: publisher.trim() } : {}),
       });
       onCreated(created);
     } catch (err) {

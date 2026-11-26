@@ -55,7 +55,8 @@ export const AddCopyModal: React.FC<AddCopyModalProps> = ({
         homeLocation: homeLocation.trim(),
         initialState,
         condition,
-        notes: notes.trim() || null,
+        // Contract 5.1: notes is an optional string, so omit it when blank rather than sending null.
+        ...(notes.trim() ? { notes: notes.trim() } : {}),
       });
       onAdded(result.copy.copyCode);
     } catch (err) {

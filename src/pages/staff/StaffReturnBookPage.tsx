@@ -149,7 +149,8 @@ export const StaffReturnBookPage: React.FC = () => {
     try {
       const res = await returnBookApi(lookup.loan.borrowCode, {
         condition,
-        conditionNote: conditionNote.trim() || null,
+        // Contract 7.5: conditionNote is an optional string, so omit it when blank rather than sending null.
+        ...(conditionNote.trim() ? { conditionNote: conditionNote.trim() } : {}),
       });
       setCompletedReturn({
         detail: res.data,

@@ -285,16 +285,17 @@ export interface CreateBookRequestBody {
   author: string;
   isbn: string;
   category: BookCategory;
+  // Contract 4.4: optional fields are plain (non-nullable) types; omit them instead of sending null.
   keywords?: string[];
-  publisher?: string | null;
-  genre?: string | null;
-  publishedYear?: number | null;
+  publisher?: string;
+  genre?: string;
+  publishedYear?: number;
   language?: BookLanguage;
   format?: string;
-  pageCount?: number | null;
-  description?: string | null;
-  coverImageUrl?: string | null;
-  shelfReference?: string | null;
+  pageCount?: number;
+  description?: string;
+  coverImageUrl?: string;
+  shelfReference?: string;
 }
 
 export interface UpdateBookRequestBody {
@@ -320,7 +321,7 @@ export interface AddCopyRequestBody {
   homeLocation: string;
   initialState: 'Available' | 'Damaged' | 'Lost';
   condition: CopyCondition;
-  notes?: string | null;
+  notes?: string; // Contract 5.1: optional string, not nullable.
 }
 
 export interface AddCopyResult {
@@ -610,7 +611,7 @@ export interface ActiveLoanLookup {
 // Section 7.5: POST /staff/loans/:id/return
 export interface ReturnBookRequestBody {
   condition: CopyCondition;
-  conditionNote?: string | null;
+  conditionNote?: string; // Contract 7.5: optional string, not nullable.
 }
 
 export interface ReturnDetail {
