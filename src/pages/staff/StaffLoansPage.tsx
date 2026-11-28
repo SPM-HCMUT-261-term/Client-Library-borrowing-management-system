@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   AlertCircle,
   ArrowLeft,
@@ -74,6 +74,7 @@ export const StaffLoansPage: React.FC = () => {
   );
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [resetTick, setResetTick] = useState(0);
+  const requestSeqRef = useRef(0);
 
   const handleCopyCode = (code: string) => {
     if (navigator.clipboard?.writeText) {
@@ -87,6 +88,7 @@ export const StaffLoansPage: React.FC = () => {
   };
 
   const loadRecords = useCallback(async () => {
+    const seq = ++requestSeqRef.current;
     setIsLoading(true);
     setLoadError(null);
     try {
@@ -96,6 +98,7 @@ export const StaffLoansPage: React.FC = () => {
           page,
           limit: 6,
         });
+        if (seq !== requestSeqRef.current) return;
         setHoldItems(res.items);
         setPagination(res.pagination);
       } else {
@@ -108,17 +111,21 @@ export const StaffLoansPage: React.FC = () => {
           page,
           limit: 6,
         });
+        if (seq !== requestSeqRef.current) return;
         setLoanItems(res.items);
         setPagination(res.pagination);
       }
     } catch (err) {
+      if (seq !== requestSeqRef.current) return;
       setLoadError(
         err instanceof ApiClientError
           ? err.message
           : 'Unable to load circulation records.',
       );
     } finally {
-      setIsLoading(false);
+      if (seq === requestSeqRef.current) {
+        setIsLoading(false);
+      }
     }
   }, [tab, appliedQuery, statusFilter, sortOrder, page, resetTick]);
 

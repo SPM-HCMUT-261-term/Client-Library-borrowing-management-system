@@ -54,19 +54,21 @@ node scripts/check-staff-issue-mocks.mjs
 
 ---
 
-## Switching Between Mock Mode (MSW), Hybrid Mode & Real Backend
+## Connecting to the Real Backend (Default) vs. Mock Mode (MSW)
 
 All UI components make real HTTP `fetch` calls to `/api/v1/*` with `credentials: 'include'` strictly following [`docs/API_Contract.md`](./docs/API_Contract.md).
+
+In local development, [`vite.config.ts`](./vite.config.ts) proxies `/api` → `http://localhost:3000` so Express session cookies (`httpOnly`, `sameSite: 'lax'`) work same-origin without CORS issues.
 
 Configure [`.env`](./.env) (see [`.env.example`](./.env.example)) to select the network mode:
 
 ```env
-# 'true'   — Full MSW v2 mock mode (all 28 endpoints intercepted & persisted in localStorage)
-# 'hybrid' — Real Express backend for implemented routes (/auth/*, /admin/users/*) + MSW fallback for remaining routes
-# 'false'  — Direct HTTP requests to the backend server with MSW disabled
-VITE_USE_MOCK=true
+# 'false'  — Direct HTTP requests to the real Express + PostgreSQL backend (default, via Vite /api proxy)
+# 'true'   — Full MSW v2 offline mock mode (all 28 endpoints intercepted & persisted in localStorage)
+# 'hybrid' — Real Express backend for implemented routes + MSW fallback for remaining routes
+VITE_USE_MOCK=false
 
-# Use '/api/v1' for full mock mode, or 'http://localhost:3000/api/v1' for hybrid/real backend mode
+# Keep '/api/v1' in local dev (vite.config.ts proxies /api -> http://localhost:3000)
 VITE_API_BASE_URL=/api/v1
 ```
 
@@ -119,7 +121,7 @@ Default password for all seeded demo accounts: `password123` (or use the 1-click
 | `/staff/issue` | **Lend Book** (Multi-Copy Counter Checkout & Receipt) | `GET /api/v1/staff/checkout/student/:accountId`, `GET /api/v1/staff/checkout/copy/:copyCode`, `POST /api/v1/staff/loans/issue` |
 | `/staff/return` | **Return Book** (Barcode Lookup, Condition Check & Receipt) | `GET /api/v1/staff/return/copy/:copyCode`, `POST /api/v1/staff/loans/return` |
 | `/staff/books` | **Inventory** (Title Catalog, Stock Filter & Add Book Modal) | `GET /api/v1/books`, `POST /api/v1/books` |
-| `/staff/books/:id` | **Manage Book & Physical Copies** (Edit Metadata & Copy States) | `GET /api/v1/books/:id`, `PUT /api/v1/books/:id`, `DELETE /api/v1/books/:id`, `POST /api/v1/books/:id/copies`, `PATCH /api/v1/copies/:id`, `DELETE /api/v1/copies/:id` |
+| `/staff/books/:id` | **Manage Book & Physical Copies** (Edit Metadata & Copy States) | `GET /api/v1/books/:id`, `PUT /api/v1/books/:id`, `DELETE /api/v1/books/:id`, `POST /api/v1/books/:id/copies`, `PUT /api/v1/copies/:id`, `DELETE /api/v1/copies/:id` |
 | `/staff/loans` | **Records** (Active Loans, Returned History & Active Holds) | `GET /api/v1/staff/loans`, `GET /api/v1/staff/holds`, `DELETE /api/v1/holds/:id` |
 | `/staff/profile` | **Staff Profile** | `GET /api/v1/auth/me`, `POST /api/v1/auth/logout` |
 

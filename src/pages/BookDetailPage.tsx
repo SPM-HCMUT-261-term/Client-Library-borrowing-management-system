@@ -115,9 +115,14 @@ export const BookDetailPage: React.FC = () => {
 
   const { stockSummary, viewerContext } = book;
   const isAvailableNow = stockSummary.availableCopies > 0;
-  const canRequestHold =
-    isAvailableNow && (viewerContext ? viewerContext.canRequestHold : true);
   const existingHoldCode = viewerContext?.existingHoldCode || null;
+  const canRequestHold =
+    isAvailableNow &&
+    !existingHoldCode &&
+    (viewerContext
+      ? viewerContext.canRequestHold ||
+        (viewerContext.canBorrow && !viewerContext.blockReason)
+      : true);
 
   // Format eyebrow e.g. "FICTION / CONTEMPORARY"
   const genreShort = book.genre

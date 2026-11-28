@@ -68,6 +68,7 @@ export async function apiRequest<T>(
       code === 'LOAN_LIMIT_EXCEEDED';
     const shouldRedirectToLogin =
       !endpoint.includes('/auth/login') &&
+      !endpoint.includes('/books/featured') &&
       ((response.status === 403 && !isBusinessRule403) ||
         (response.status === 401 && !endpoint.includes('/auth/me')));
     if (shouldRedirectToLogin) {

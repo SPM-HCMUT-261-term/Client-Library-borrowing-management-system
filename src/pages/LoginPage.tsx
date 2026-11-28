@@ -431,8 +431,8 @@ export const LoginPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Subtle Demo Quick-Fill Helper (Visible only when VITE_USE_MOCK is enabled) */}
-      {isMockEnabled && (
+      {/* Subtle Demo Quick-Fill Helper (Visible in local dev or mock mode) */}
+      {(import.meta.env.DEV || isMockEnabled) && (
         <div className="w-full max-w-[1080px] mt-5 rounded-[12px] border border-brand-border bg-white/80 px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 text-[12px]">
           <div className="flex items-center gap-2 text-brand-ink font-medium">
             <Sparkles className="w-4 h-4 text-brand-teal" />
