@@ -59,7 +59,8 @@ function conditionDisplayLabel(cond: CopyCondition): string {
 
 export const StaffReturnBookPage: React.FC = () => {
   const { showToast } = useToast();
-  const isMockEnabled = import.meta.env.VITE_USE_MOCK !== 'false';
+  const isMockEnabled =
+    import.meta.env.DEV || import.meta.env.VITE_USE_MOCK !== 'false';
   const [searchParams, setSearchParams] = useSearchParams();
   const initialCopyParam = searchParams.get('copyCode') || '';
 

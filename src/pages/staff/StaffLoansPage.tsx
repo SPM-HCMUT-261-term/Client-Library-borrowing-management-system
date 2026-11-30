@@ -49,7 +49,8 @@ function statusBadgeClass(item: StaffLoanRecordItem): string {
 
 export const StaffLoansPage: React.FC = () => {
   const { showToast } = useToast();
-  const isMockEnabled = import.meta.env.VITE_USE_MOCK !== 'false';
+  const isMockEnabled =
+    import.meta.env.DEV || import.meta.env.VITE_USE_MOCK !== 'false';
 
   const [tab, setTab] = useState<ActiveTab>('active');
   const [queryInput, setQueryInput] = useState('');

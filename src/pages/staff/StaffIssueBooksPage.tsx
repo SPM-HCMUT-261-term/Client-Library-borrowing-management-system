@@ -42,7 +42,8 @@ function normalizeCode(raw: string): string {
 
 export const StaffIssueBooksPage: React.FC = () => {
   const { showToast } = useToast();
-  const isMockEnabled = import.meta.env.VITE_USE_MOCK !== 'false';
+  const isMockEnabled =
+    import.meta.env.DEV || import.meta.env.VITE_USE_MOCK !== 'false';
   const [searchParams, setSearchParams] = useSearchParams();
   const initialStudentParam = searchParams.get('studentAccountId') || '';
   const initialCopyParam = searchParams.get('copyCode') || '';
